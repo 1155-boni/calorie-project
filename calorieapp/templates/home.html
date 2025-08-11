@@ -1,0 +1,46 @@
+{% extends 'base.html'%}
+
+{% block content %}
+ <div class="container-fluid">
+        <h1>Calorie Tracker</h1>
+
+        <form method="POST" action="{% url 'addfood' %}" id="calorie-form" style="padding: 100px;" >
+            {% csrf_token %}
+            <h2>Add New Food</h2>
+            <div class="container-fluid">
+                <label for="food-name">Food Item:</label>
+                <input class="form-control form-control-lg" type="text" name="name" placeholder="food-name" aria-label=".form-control-lg example"  required>
+                <label for="calories">Calories</label>
+                <input class="form-control form-control-sm" type="number" name="calories" placeholder="calorie" aria-label=".form-control-sm example"  required> 
+            </div>
+            <button style="padding: 10px; margin-top: 10px;">Add food</button>
+        </form>
+
+        <div>
+            <h2>Total Calories Consumed:</h2>
+            <p id="total-calories">{{total_calorie_count}} calories</p>
+            <a href="{% url 'reset' %}">Reset daily calories </a>
+        </div>
+
+        <div>
+            <h2>Your Meals:</h2>
+            {% if food_items %}
+              <ul id="food-list">
+                {% for item in food_items %}
+                  <li id="empty-list-message">
+                    <div>
+                        <p>{{item.name}}</p>
+                        <p>{{item.calories}} calories</p>
+                    </div>
+                    <a href="{% url 'delete' item.pk %}">delete</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+                <li id="empty-list-message">No food items added </li>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+{% endblock %}
